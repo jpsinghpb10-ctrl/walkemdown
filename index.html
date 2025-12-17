@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellBuilt Salvage | Premium Used Auto Parts</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #dc3545;
+            --secondary: #212529;
+            --accent: #fd7e14;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+        .navbar-brand span {
+            color: var(--primary);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), 
+                        url('https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0 80px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 100%;
+            background: white;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+            background: #f8f9fa;
+        }
+        .badge-inventory {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+        }
+        
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+        
+        .cart-badge {
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        
+        .category-chip {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 50px;
+            padding: 8px 20px;
+            margin: 5px;
+            display: inline-block;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .category-chip:hover, .category-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer a:hover {
+            color: white;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .brand-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            font-weight: 600;
+        }
+        .ford-badge { background: #0046BE; color: white; }
+        .toyota-badge { background: #EB0A1E; color: white; }
+        .honda-badge { background: #000000; color: white; }
+        .bmw-badge { background: #0066B1; color: white; }
+        .chevy-badge { background: #EF3E42; color: white; }
+        .dodge-badge { background: #D0373F; color: white; }
+        .nissan-badge { background: #A51E23; color: white; }
+        .mercedes-badge { background: #242424; color: white; }
+        
+        .feature-card {
+            border: none;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+        }
+        
+        .nav-link.active {
+            color: var(--primary) !important;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-tools"></i> WellBuilt<span>Salvage</span>
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <!-- Cart -->
+                <div class="position-relative me-4">
+                    <a href="checkout.html" class="text-white text-decoration-none">
+                        <i class="bi bi-cart3" style="font-size: 1.5rem;"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="d-none d-lg-flex">
+                    <a class="nav-link text-white mx-2 active" href="index.html">Home</a>
+                    <a class="nav-link text-white mx-2" href="parts.html">Parts Catalog</a>
+                    <a class="nav-link text-white mx-2" href="about.html">About Us</a>
+                    <a class="nav-link text-white mx-2" href="contact.html">Contact</a>
+                </div>
+                
+                <!-- Account Button -->
+                <button class="btn btn-outline-light ms-3" onclick="window.location.href='contact.html'">
+                    <i class="bi bi-person"></i> Dealer Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h1 class="display-4 fw-bold mb-4">Quality Salvage Parts at Great Prices</h1>
+                    <p class="lead mb-4">Serving Michigan and beyond with premium used auto parts since 2005.</p>
+                    
+                    <!-- Search Box -->
+                    <div class="search-box">
+                        <h4 class="mb-3 text-dark"><i class="bi bi-search"></i> Find Your Part</h4>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control form-control-lg border-2" 
+                                   placeholder="Enter part number, vehicle make/model, or VIN...">
+                            <button class="btn btn-primary-custom btn-lg px-4" onclick="window.location.href='parts.html'">
+                                <i class="bi bi-search"></i> Search Parts
+                            </button>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <select class="form-select">
+                                    <option>All Makes</option>
+                                    <option>Ford</option>
+                                    <option>Toyota</option>
+                                    <option>Honda</option>
+                                    <option>BMW</option>
+                                    <option>Chevrolet</option>
+                                    <option>Dodge</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <select class="form-select">
+                                    <option>All Categories</option>
+                                    <option>Engines</option>
+                                    <option>Transmissions</option>
+                                    <option>Body Parts</option>
+                                    <option>Interior</option>
+                                    <option>Suspension</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats -->
+                <div class="col-lg-6">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="stat-card">
+                                <h2 class="display-6 fw-bold">25K+</h2>
+                                <p>Parts in Stock</p>
+                                <small><i class="bi bi-check-circle text-success"></i> Tested & Verified</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stat-card">
+                                <h2 class="display-6 fw-bold">24/7</h2>
+                                <p>Online Ordering</p>
+                                <small><i class="bi bi-cart-check text-warning"></i> Shop Any Time</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stat-card">
+                                <h2 class="display-6 fw-bold">15+</h2>
+                                <p>Years Experience</p>
+                                <small><i class="bi bi-award text-info"></i> Since 2005</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stat-card">
+                                <h2 class="display-6 fw-bold">8</h2>
+                                <p>Partner Yards</p>
+                                <small><i class="bi bi-truck text-primary"></i> Midwest Network</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Categories -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Shop by Category</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="feature-card bg-white">
+                        <i class="bi bi-gear display-4 text-primary mb-3"></i>
+                        <h4>Engines</h4>
+                        <p class="text-muted">Complete engines from various makes and models</p>
+                        <a href="parts.html?category=engine" class="btn btn-outline-primary">View Engines</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card bg-white">
+                        <i class="bi bi-cpu display-4 text-primary mb-3"></i>
+                        <h4>Transmissions</h5>
+                        <p class="text-muted">Automatic and manual transmissions</p>
+                        <a href="parts.html?category=transmission" class="btn btn-outline-primary">View Transmissions</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card bg-white">
+                        <i class="bi bi-car-front display-4 text-primary mb-3"></i>
+                        <h4>Body Parts</h4>
+                        <p class="text-muted">Doors, fenders, bumpers, and more</p>
+                        <a href="parts.html?category=body" class="btn btn-outline-primary">View Body Parts</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card bg-white">
+                        <i class="bi bi-lightbulb display-4 text-primary mb-3"></i>
+                        <h4>Electrical</h4>
+                        <p class="text-muted">Lights, alternators, starters, modules</p>
+                        <a href="parts.html?category=electrical" class="btn btn-outline-primary">View Electrical</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Parts -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold">Featured Parts</h2>
+                <a href="parts.html" class="btn btn-primary-custom">View All Parts</a>
+            </div>
+
+            <div class="row g-4">
+                <!-- Product 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=600&q=80" 
+                                 class="product-img" alt="Engine">
+                            <span class="badge bg-success badge-inventory">In Stock</span>
+                            <span class="ford-badge brand-badge">FORD</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">F-150 3.5L EcoBoost</h5>
+                            <p class="text-muted small mb-2">2018 • 45,230 miles</p>
+                            <p class="card-text">Complete engine assembly with turbo. Tested compression.</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    <h4 class="text-danger mb-0">$2,850</h4>
+                                </div>
+                                <button class="btn btn-primary-custom" onclick="addToCart(1)">
+                                    <i class="bi bi-cart-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1551216223-37a1e6d4e10c?auto=format&fit=crop&w=600&q=80" 
+                                 class="product-img" alt="Transmission">
+                            <span class="badge bg-success badge-inventory">In Stock</span>
+                            <span class="toyota-badge brand-badge">TOYOTA</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Camry 8-Speed Auto</h5>
+                            <p class="text-muted small mb-2">2019 • 38,450 miles</p>
+                            <p class="card-text">Automatic transmission with torque converter.</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    <h4 class="text-danger mb-0">$1,450</h4>
+                                </div>
+                                <button class="btn btn-primary-custom" onclick="addToCart(2)">
+                                    <i class="bi bi-cart-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=600&q=80" 
+                                 class="product-img" alt="Headlights">
+                            <span class="badge bg-success badge-inventory">2 in Stock</span>
+                            <span class="honda-badge brand-badge">HONDA</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Civic LED Headlights</h5>
+                            <p class="text-muted small mb-2">2020 • Pair</p>
+                            <p class="card-text">OEM LED headlight assembly, perfect condition.</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    <h4 class="text-danger mb-0">$425</h4>
+                                </div>
+                                <button class="btn btn-primary-custom" onclick="addToCart(3)">
+                                    <i class="bi bi-cart-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80" 
+                                 class="product-img" alt="Door">
+                            <span class="badge bg-success badge-inventory">In Stock</span>
+                            <span class="chevy-badge brand-badge">CHEVY</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Silverado Front Door</h5>
+                            <p class="text-muted small mb-2">2017 • Driver Side</p>
+                            <p class="card-text">Complete door assembly with glass and panel.</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    <h4 class="text-danger mb-0">$375</h4>
+                                </div>
+                                <button class="btn btn-primary-custom" onclick="addToCart(4)">
+                                    <i class="bi bi-cart-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Why Choose WellBuilt Salvage</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="text-center p-4">
+                        <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
+                        <h4>Quality Tested</h4>
+                        <p>Every part is inspected and tested before sale. We stand behind our products with a warranty on most items.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center p-4">
+                        <i class="bi bi-truck display-4 text-primary mb-3"></i>
+                        <h4>Fast Shipping</h4>
+                        <p>Most orders ship within 24 hours. We work with reliable carriers to ensure your parts arrive safely and on time.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center p-4">
+                        <i class="bi bi-people display-4 text-primary mb-3"></i>
+                        <h4>Expert Support</h4>
+                        <p>Our team has decades of experience. We'll help you find the right part and answer any questions you have.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="fw-bold mb-3">
+                        <i class="bi bi-tools"></i> WellBuilt<span style="color: #dc3545;">Salvage</span>
+                    </h4>
+                    <p class="mb-3">Premium salvage parts serving Michigan and surrounding states since 2005.</p>
+                    <div class="mb-3">
+                        <i class="bi bi-geo-alt me-2"></i> 2525 Chicago Dr SW, Wyoming, MI 49519<br>
+                        <i class="bi bi-envelope me-2"></i> sales@wellbuiltmfg.com
+                    </div>
+                    <div>
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="parts.html">Parts Catalog</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact</a></li>
+                        <li class="mb-2"><a href="contact.html">Dealer Inquiries</a></li>
+                        <li class="mb-2"><a href="#">Shipping Information</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Business Hours</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Monday - Friday: 8:00 AM - 5:00 PM</li>
+                        <li class="mb-2">Saturday: 9:00 AM - 3:00 PM</li>
+                        <li class="mb-2">Sunday: Closed</li>
+                    </ul>
+                    <div class="mt-4">
+                        <h6>Secure Payments</h6>
+                        <div class="mt-2">
+                            <i class="bi bi-credit-card-2-front fs-4 me-2"></i>
+                            <i class="bi bi-paypal fs-4 me-2"></i>
+                            <i class="bi bi-shield-check fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="text-white-50">
+            <div class="text-center text-white-50 small">
+                © 2024 WellBuilt Salvage. All rights reserved. | wellbuiltmfg.com
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Cart Management -->
+    <script>
+        // Simple cart system for demo
+        function addToCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // Show notification
+            const notification = document.createElement('div');
+            notification.className = 'position-fixed bottom-0 end-0 m-3 alert alert-success alert-dismissible fade show';
+            notification.style.zIndex = '1060';
+            notification.innerHTML = `
+                <i class="bi bi-check-circle"></i> Item added to cart
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+        
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        // Initialize cart count
+        updateCartCount();
+    </script>
+</body>
+</html>

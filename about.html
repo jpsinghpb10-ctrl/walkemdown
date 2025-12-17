@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | WellBuilt Salvage</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #dc3545;
+            --secondary: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+        }
+        .navbar-brand span {
+            color: var(--primary);
+        }
+        
+        .cart-badge {
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer a {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+        
+        .about-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1563720223488-8f9f7a3e8c8f?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .nav-link.active {
+            color: var(--primary) !important;
+            font-weight: 600;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .value-card {
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            height: 100%;
+            transition: all 0.3s;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-tools"></i> WellBuilt<span>Salvage</span>
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <!-- Cart -->
+                <div class="position-relative me-4">
+                    <a href="checkout.html" class="text-white text-decoration-none">
+                        <i class="bi bi-cart3" style="font-size: 1.5rem;"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="d-none d-lg-flex">
+                    <a class="nav-link text-white mx-2" href="index.html">Home</a>
+                    <a class="nav-link text-white mx-2" href="parts.html">Parts Catalog</a>
+                    <a class="nav-link text-white mx-2 active" href="about.html">About Us</a>
+                    <a class="nav-link text-white mx-2" href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="about-hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">About WellBuilt Salvage</h1>
+            <p class="lead">Quality parts. Honest service. Michigan pride.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <!-- Our Story -->
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4">Our Story</h2>
+                <p class="lead mb-4">Founded in 2005, WellBuilt Salvage started as a small family-owned operation in Wyoming, Michigan. What began as a single salvage yard has grown into a trusted source for quality used auto parts across the Midwest.</p>
+                <p>Our founder, John Miller, spent over 20 years in the automotive industry before starting WellBuilt Salvage. His vision was simple: provide quality parts at fair prices with honest, knowledgeable service. That vision continues to guide us today.</p>
+                <p>We've grown from one location to eight partner yards across Michigan, but we've never lost sight of our roots. We're still a family-run business dedicated to serving our community and helping customers keep their vehicles on the road.</p>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1563720223488-8f9f7a3e8c8f?auto=format&fit=crop&w=800&q=80" 
+                     class="img-fluid rounded shadow" alt="Our Salvage Yard">
+            </div>
+        </div>
+
+        <!-- Our Values -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center fw-bold mb-5">Our Values</h2>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="value-card bg-light">
+                    <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
+                    <h4>Quality First</h4>
+                    <p>Every part we sell is inspected and tested. We won't sell anything we wouldn't put on our own vehicles.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="value-card bg-light">
+                    <i class="bi bi-currency-dollar display-4 text-primary mb-3"></i>
+                    <h4>Fair Pricing</h4>
+                    <p>We believe in transparent, competitive pricing. No hidden fees, just honest value for your money.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="value-card bg-light">
+                    <i class="bi bi-people display-4 text-primary mb-3"></i>
+                    <h4>Customer Focus</h4>
+                    <p>We're here to help. Our team has the knowledge and experience to find the right part for your needs.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Team -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center fw-bold mb-5">Our Leadership Team</h2>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="team-member bg-white">
+                    <div class="rounded-circle bg-secondary mx-auto mb-3" style="width: 150px; height: 150px;"></div>
+                    <h4>John Miller</h4>
+                    <p class="text-primary fw-bold">Founder & CEO</p>
+                    <p>With over 30 years in the automotive industry, John leads our team with a focus on quality and customer service.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="team-member bg-white">
+                    <div class="rounded-circle bg-secondary mx-auto mb-3" style="width: 150px; height: 150px;"></div>
+                    <h4>Sarah Johnson</h4>
+                    <p class="text-primary fw-bold">Operations Manager</p>
+                    <p>Sarah manages our inventory and logistics, ensuring parts are properly tested and shipped promptly.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="team-member bg-white">
+                    <div class="rounded-circle bg-secondary mx-auto mb-3" style="width: 150px; height: 150px;"></div>
+                    <h4>Mike Rodriguez</h4>
+                    <p class="text-primary fw-bold">Parts Specialist</p>
+                    <p>Mike's 15 years of experience helps customers find exactly what they need for their specific vehicle.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Facility -->
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-lg-2">
+                <h2 class="fw-bold mb-4">Our Facility</h2>
+                <p class="mb-4">Located at 2525 Chicago Dr SW in Wyoming, Michigan, our 25,000 square foot facility houses our main operations, including:</p>
+                <ul>
+                    <li class="mb-2">15,000 sq ft of indoor parts storage</li>
+                    <li class="mb-2">10,000 sq ft of outdoor inventory</li>
+                    <li class="mb-2">Fully equipped testing and inspection area</li>
+                    <li class="mb-2">Shipping and receiving department</li>
+                    <li>Customer pickup area with loading assistance</li>
+                </ul>
+                <p>We're conveniently located just off I-196, making us easily accessible for customers throughout West Michigan.</p>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <img src="https://images.unsplash.com/photo-1593941707882-a5bba5338fe2?auto=format&fit=crop&w=800&q=80" 
+                     class="img-fluid rounded shadow" alt="Our Facility">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="fw-bold mb-3">
+                        <i class="bi bi-tools"></i> WellBuilt<span style="color: #dc3545;">Salvage</span>
+                    </h4>
+                    <p class="mb-3">Premium salvage parts serving Michigan and surrounding states since 2005.</p>
+                    <div class="mb-3">
+                        <i class="bi bi-geo-alt me-2"></i> 2525 Chicago Dr SW, Wyoming, MI 49519<br>
+                        <i class="bi bi-envelope me-2"></i> sales@wellbuiltmfg.com
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="parts.html">Parts Catalog</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Business Hours</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Monday - Friday: 8:00 AM - 5:00 PM</li>
+                        <li class="mb-2">Saturday: 9:00 AM - 3:00 PM</li>
+                        <li class="mb-2">Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="text-white-50">
+            <div class="text-center text-white-50 small">
+                © 2024 WellBuilt Salvage. All rights reserved. | wellbuiltmfg.com
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Cart Count -->
+    <script>
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html>

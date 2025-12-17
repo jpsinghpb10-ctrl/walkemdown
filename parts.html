@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parts Catalog | WellBuilt Salvage</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #dc3545;
+            --secondary: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+        }
+        .navbar-brand span {
+            color: var(--primary);
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 100%;
+            background: white;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+            background: #f8f9fa;
+        }
+        
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        .cart-badge {
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer a {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+        
+        .category-sidebar {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+        }
+        
+        .nav-link.active {
+            color: var(--primary) !important;
+            font-weight: 600;
+        }
+        
+        .pagination .page-link {
+            color: var(--primary);
+        }
+        .pagination .page-item.active .page-link {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-tools"></i> WellBuilt<span>Salvage</span>
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <!-- Cart -->
+                <div class="position-relative me-4">
+                    <a href="checkout.html" class="text-white text-decoration-none">
+                        <i class="bi bi-cart3" style="font-size: 1.5rem;"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="d-none d-lg-flex">
+                    <a class="nav-link text-white mx-2" href="index.html">Home</a>
+                    <a class="nav-link text-white mx-2 active" href="parts.html">Parts Catalog</a>
+                    <a class="nav-link text-white mx-2" href="about.html">About Us</a>
+                    <a class="nav-link text-white mx-2" href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-dark text-white py-5">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Parts Catalog</h1>
+            <p class="lead">Browse our extensive inventory of quality used auto parts</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 mb-4">
+                <div class="category-sidebar">
+                    <h5 class="mb-3">Categories</h5>
+                    <div class="list-group list-group-flush">
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Engines
+                            <span class="badge bg-primary rounded-pill">42</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Transmissions
+                            <span class="badge bg-primary rounded-pill">28</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Body Parts
+                            <span class="badge bg-primary rounded-pill">156</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Suspension
+                            <span class="badge bg-primary rounded-pill">89</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Electrical
+                            <span class="badge bg-primary rounded-pill">112</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Interior
+                            <span class="badge bg-primary rounded-pill">74</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Cooling System
+                            <span class="badge bg-primary rounded-pill">45</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Brakes
+                            <span class="badge bg-primary rounded-pill">67</span>
+                        </a>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <h5 class="mb-3">Filter by Brand</h5>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="ford">
+                        <label class="form-check-label" for="ford">Ford</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="toyota">
+                        <label class="form-check-label" for="toyota">Toyota</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="honda">
+                        <label class="form-check-label" for="honda">Honda</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="chevy">
+                        <label class="form-check-label" for="chevy">Chevrolet</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="dodge">
+                        <label class="form-check-label" for="dodge">Dodge</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="bmw">
+                        <label class="form-check-label" for="bmw">BMW</label>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <h5 class="mb-3">Price Range</h5>
+                    <input type="range" class="form-range" min="0" max="5000" step="100" id="priceRange">
+                    <div class="d-flex justify-content-between">
+                        <span>$0</span>
+                        <span id="priceValue">$2500</span>
+                        <span>$5000</span>
+                    </div>
+                    
+                    <button class="btn btn-primary-custom w-100 mt-4">Apply Filters</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="col-lg-9">
+                <!-- Search and Sort -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search parts...">
+                            <button class="btn btn-outline-secondary" type="button">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-end">
+                            <select class="form-select" style="width: auto;">
+                                <option>Sort by: Featured</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Newest Arrivals</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products -->
+                <div class="row g-4" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+
+                <!-- Pagination -->
+                <nav class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="fw-bold mb-3">
+                        <i class="bi bi-tools"></i> WellBuilt<span style="color: #dc3545;">Salvage</span>
+                    </h4>
+                    <p class="mb-3">Premium salvage parts serving Michigan and surrounding states since 2005.</p>
+                    <div class="mb-3">
+                        <i class="bi bi-geo-alt me-2"></i> 2525 Chicago Dr SW, Wyoming, MI 49519<br>
+                        <i class="bi bi-envelope me-2"></i> sales@wellbuiltmfg.com
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="parts.html">Parts Catalog</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Business Hours</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Monday - Friday: 8:00 AM - 5:00 PM</li>
+                        <li class="mb-2">Saturday: 9:00 AM - 3:00 PM</li>
+                        <li class="mb-2">Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="text-white-50">
+            <div class="text-center text-white-50 small">
+                © 2024 WellBuilt Salvage. All rights reserved. | wellbuiltmfg.com
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Products Data and Cart -->
+    <script>
+        // Products database
+        const products = [
+            // Engines (10)
+            { id: 1, name: "Ford F-150 3.5L EcoBoost", price: 2850, category: "engine", brand: "ford", mileage: "45,230", desc: "Complete engine with turbo" },
+            { id: 2, name: "Toyota Camry 2.5L", price: 1650, category: "engine", brand: "toyota", mileage: "38,450", desc: "4-cylinder engine assembly" },
+            { id: 3, name: "Honda Civic 2.0L Turbo", price: 1850, category: "engine", brand: "honda", mileage: "34,582", desc: "Turbo engine with accessories" },
+            { id: 4, name: "Chevrolet Silverado 5.3L", price: 2450, category: "engine", brand: "chevy", mileage: "52,180", desc: "V8 engine complete" },
+            { id: 5, name: "Dodge Ram 5.7L Hemi", price: 2950, category: "engine", brand: "dodge", mileage: "41,230", desc: "Hemi V8 engine" },
+            { id: 6, name: "BMW 330i 2.0L", price: 3250, category: "engine", brand: "bmw", mileage: "28,340", desc: "Turbo inline-4" },
+            { id: 7, name: "Ford Mustang 5.0L", price: 4850, category: "engine", brand: "ford", mileage: "22,150", desc: "Coyote V8 engine" },
+            { id: 8, name: "Toyota Tacoma 3.5L", price: 2750, category: "engine", brand: "toyota", mileage: "36,750", desc: "V6 engine assembly" },
+            { id: 9, name: "Honda Accord 1.5L", price: 1950, category: "engine", brand: "honda", mileage: "29,420", desc: "Turbo engine with CVT" },
+            { id: 10, name: "Chevrolet Tahoe 5.3L", price: 2650, category: "engine", brand: "chevy", mileage: "48,320", desc: "V8 engine complete" },
+            
+            // Transmissions (8)
+            { id: 11, name: "Ford F-150 10-Speed", price: 1850, category: "transmission", brand: "ford", mileage: "42,109", desc: "Automatic transmission" },
+            { id: 12, name: "Toyota Camry 8-Speed", price: 1450, category: "transmission", brand: "toyota", mileage: "38,450", desc: "Automatic transmission" },
+            { id: 13, name: "Honda Civic CVT", price: 1250, category: "transmission", brand: "honda", mileage: "34,582", desc: "CVT transmission" },
+            { id: 14, name: "Chevrolet Silverado 8-Speed", price: 1650, category: "transmission", brand: "chevy", mileage: "52,180", desc: "Automatic transmission" },
+            { id: 15, name: "Dodge Ram 8-Speed", price: 1950, category: "transmission", brand: "dodge", mileage: "41,230", desc: "Automatic transmission" },
+            { id: 16, name: "BMW 330i 8-Speed", price: 2250, category: "transmission", brand: "bmw", mileage: "28,340", desc: "ZF automatic" },
+            { id: 17, name: "Toyota Tacoma 6-Speed", price: 1650, category: "transmission", brand: "toyota", mileage: "36,750", desc: "Automatic transmission" },
+            { id: 18, name: "Ford Mustang 6-Speed", price: 2450, category: "transmission", brand: "ford", mileage: "22,150", desc: "Manual transmission" },
+            
+            // Body Parts (12)
+            { id: 19, name: "Ford F-150 Front Bumper", price: 450, category: "body", brand: "ford", condition: "Good", desc: "With fog lights" },
+            { id: 20, name: "Toyota Camry Front Fender", price: 285, category: "body", brand: "toyota", condition: "Excellent", desc: "Passenger side" },
+            { id: 21, name: "Honda Civic Rear Bumper", price: 325, category: "body", brand: "honda", condition: "Good", desc: "Complete assembly" },
+            { id: 22, name: "Chevrolet Silverado Door", price: 375, category: "body", brand: "chevy", condition: "Good", desc: "Complete with glass" },
+            { id: 23, name: "Dodge Charger Quarter Panel", price: 550, category: "body", brand: "dodge", condition: "Fair", desc: "Driver side" },
+            { id: 24, name: "BMW X5 Hood", price: 650, category: "body", brand: "bmw", condition: "Excellent", desc: "Aluminum hood" },
+            { id: 25, name: "Ford Escape Front Door", price: 295, category: "body", brand: "ford", condition: "Good", desc: "Driver side" },
+            { id: 26, name: "Toyota RAV4 Liftgate", price: 425, category: "body", brand: "toyota", condition: "Excellent", desc: "With glass" },
+            { id: 27, name: "Honda CR-V Rear Door", price: 275, category: "body", brand: "honda", condition: "Excellent", desc: "Passenger side" },
+            { id: 28, name: "Chevrolet Tahoe Front Bumper", price: 525, category: "body", brand: "chevy", condition: "Good", desc: "With sensors" },
+            { id: 29, name: "Dodge Durango Fender", price: 325, category: "body", brand: "dodge", condition: "Excellent", desc: "Driver side" },
+            { id: 30, name: "BMW 3 Series Trunk Lid", price: 485, category: "body", brand: "bmw", condition: "Good", desc: "With spoiler" },
+            
+            // Headlights (10)
+            { id: 31, name: "Ford F-150 LED Headlights", price: 450, category: "electrical", brand: "ford", condition: "Excellent", desc: "Pair, LED assembly" },
+            { id: 32, name: "Toyota Camry LED Headlights", price: 385, category: "electrical", brand: "toyota", condition: "Excellent", desc: "Pair, LED" },
+            { id: 33, name: "Honda Civic LED Headlights", price: 425, category: "electrical", brand: "honda", condition: "Excellent", desc: "Pair, LED" },
+            { id: 34, name: "Chevrolet Silverado Headlights", price: 325, category: "electrical", brand: "chevy", condition: "Good", desc: "Pair, halogen" },
+            { id: 35, name: "Dodge Ram LED Headlights", price: 550, category: "electrical", brand: "dodge", condition: "Excellent", desc: "Pair, LED" },
+            { id: 36, name: "BMW X5 Adaptive Headlights", price: 1250, category: "electrical", brand: "bmw", condition: "Excellent", desc: "Pair, adaptive" },
+            { id: 37, name: "Ford Mustang LED Headlights", price: 650, category: "electrical", brand: "ford", condition: "Excellent", desc: "Pair, LED" },
+            { id: 38, name: "Toyota Tacoma Headlights", price: 285, category: "electrical", brand: "toyota", condition: "Good", desc: "Pair" },
+            { id: 39, name: "Honda Pilot Headlights", price: 375, category: "electrical", brand: "honda", condition: "Good", desc: "Pair" },
+            { id: 40, name: "BMW 3 Series LED Headlights", price: 850, category: "electrical", brand: "bmw", condition: "Excellent", desc: "Pair, LED" },
+            
+            // Suspension (10)
+            { id: 41, name: "Ford F-150 Front Struts", price: 285, category: "suspension", brand: "ford", condition: "Good", desc: "Pair, complete assembly" },
+            { id: 42, name: "Toyota Camry Strut Assembly", price: 225, category: "suspension", brand: "toyota", condition: "Good", desc: "Front, pair" },
+            { id: 43, name: "Honda Civic Control Arms", price: 185, category: "suspension", brand: "honda", condition: "Good", desc: "Front, pair" },
+            { id: 44, name: "Chevrolet Silverado Shocks", price: 245, category: "suspension", brand: "chevy", condition: "Good", desc: "Rear, pair" },
+            { id: 45, name: "Dodge Ram Coil Springs", price: 165, category: "suspension", brand: "dodge", condition: "Good", desc: "Front, pair" },
+            { id: 46, name: "BMW X5 Air Suspension", price: 850, category: "suspension", brand: "bmw", condition: "Good", desc: "Complete system" },
+            { id: 47, name: "Ford Explorer Struts", price: 295, category: "suspension", brand: "ford", condition: "Good", desc: "Front, pair" },
+            { id: 48, name: "Toyota RAV4 Shocks", price: 195, category: "suspension", brand: "toyota", condition: "Good", desc: "All four" },
+            { id: 49, name: "Honda CR-V Control Arms", price: 175, category: "suspension", brand: "honda", condition: "Good", desc: "Front, pair" },
+            { id: 50, name: "Chevrolet Tahoe Sway Bar", price: 125, category: "suspension", brand: "chevy", condition: "Good", desc: "Front" }
+        ];
+
+        // Display products
+        function displayProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=600&q=80" 
+                                 class="product-img" alt="${product.name}">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-2">In Stock</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">${product.name}</h5>
+                            <p class="text-muted small mb-2">${product.mileage || product.condition} • ${product.brand.charAt(0).toUpperCase() + product.brand.slice(1)}</p>
+                            <p class="card-text">${product.desc}</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    <h4 class="text-danger mb-0">$${product.price.toLocaleString()}</h4>
+                                </div>
+                                <button class="btn btn-primary-custom" onclick="addToCart(${product.id})">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cart functions
+        function addToCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // Show notification
+            alert('Item added to cart');
+        }
+        
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts();
+            updateCartCount();
+            
+            // Price range display
+            const priceRange = document.getElementById('priceRange');
+            const priceValue = document.getElementById('priceValue');
+            
+            priceRange.addEventListener('input', function() {
+                priceValue.textContent = `$${this.value}`;
+            });
+        });
+    </script>
+</body>
+</html>
